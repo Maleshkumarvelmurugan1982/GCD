@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GCD using Euclidean Algorithm</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        input, button {
+            padding: 6px;
+            margin: 6px 0;
+        }
+        pre {
+            background: #f4f4f4;
+            padding: 12px;
+            white-space: pre-wrap;
+            border-left: 4px solid #333;
+        }
+    </style>
+</head>
+<body>
+
+<h2>GCD using Euclidean Algorithm</h2>
+
+<label>Enter first number (a):</label><br>
+<input type="number" id="a"><br><br>
+
+<label>Enter second number (b):</label><br>
+<input type="number" id="b"><br><br>
+
+<button onclick="findGCD()">Find GCD</button>
+
+<pre id="output"></pre>
+
+<script>
+function findGCD() {
+    let a = parseInt(document.getElementById("a").value);
+    let b = parseInt(document.getElementById("b").value);
+    let output = [];
+
+    output.push("Euclidean Algorithm for GCD");
+    output.push("==========================");
+
+    // Ensure positive values
+    a = Math.abs(a);
+    b = Math.abs(b);
+
+    // Apply Euclidean Algorithm
+    while (b !== 0) {
+        output.push(`a = ${a}, b = ${b}`);
+        output.push(`a mod b = ${a % b}`);
+        let temp = b;
+        b = a % b;
+        a = temp;
+    }
+
+    output.push("\nGCD = " + a);
+    document.getElementById("output").textContent = output.join("\n");
+}
+</script>
+
+</body>
+</html>
